@@ -9,7 +9,22 @@ TEXT = (
 )
 
 
+def acceptable(text):
+    checks = (
+        1 <= len(text) <= 280,
+        bool(text.strip()),
+        "\n" not in text,
+        "$54,700" in text,
+        "21:00 WIB" in text,
+        "5 December 2026" in text,
+    )
+    return all(checks)
+
+
 def main():
+    if not acceptable(TEXT):
+        print("forecast text failed local validation", file=sys.stderr)
+        return 1
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
